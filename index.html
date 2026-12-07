@@ -29,7 +29,7 @@
  <div class="side-foot">MVP acadêmico • versão 1.0<br>Dados salvos neste navegador</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="crumb">Mercado / <strong id="crumb">Visão geral</strong></div><div class="top-actions"><button class="btn mini" type="button" data-theme-toggle>☾ Tema</button><div class="user"><div class="avatar" id="user-avatar">N</div><div class="auth-user"><strong id="auth-user-name">Minha conta</strong><br><small class="muted" id="auth-user-email"></small></div></div><button class="btn mini" id="logout-button" type="button">Sair</button></div></header>
+ <header class="topbar"><div class="crumb">Mercado / <strong id="crumb">Visão geral</strong></div><div class="top-actions"><button class="btn mini" type="button" data-theme-toggle>☾ Tema escuro</button><div class="user"><div class="avatar">N</div><div><strong>Meu Mercado</strong><br><small class="muted">Painel de gestão</small></div></div></div></header>
  <section class="content">
   <div id="dashboard" class="page">
    <div class="page-head"><div><h1>Visão geral</h1><p>Acompanhe os principais indicadores do seu mercado.</p></div><button class="btn primary" onclick="openSale()">＋ Registrar venda</button></div>
@@ -68,9 +68,8 @@
  </div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('product-modal')">Cancelar</button><button class="btn primary">Salvar produto</button></div></form></div></div>
 <div class="modal-backdrop" id="sale-modal"><div class="modal"><h2>Registrar venda</h2><form id="sale-form"><div id="sale-lines"></div><button type="button" class="btn mini" onclick="addSaleLine()">＋ Adicionar item</button><div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><span class="muted">Total da venda</span><span class="sale-total" id="sale-total">R$ 0,00</span></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal('sale-modal')">Cancelar</button><button class="btn primary">Finalizar venda</button></div></form></div></div>
 <div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let KEY='nexavarejo-v1';
+const KEY='nexavarejo-v1';
 const initial=[{id:1,name:'Arroz tipo 1 - 5kg',category:'Mercearia',price:24.9,quantity:18},{id:2,name:'Feijão carioca - 1kg',category:'Mercearia',price:8.5,quantity:4},{id:3,name:'Leite integral - 1L',category:'Bebidas',price:5.49,quantity:26},{id:4,name:'Detergente neutro - 500ml',category:'Limpeza',price:2.79,quantity:3},{id:5,name:'Banana prata - kg',category:'Hortifruti',price:6.99,quantity:0}];
 let state=load();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.products)&&Array.isArray(x.sales))return x}catch(e){}return {products:initial,sales:[]}}
@@ -97,22 +96,10 @@ function updateSaleTotal(){let total=0;document.querySelectorAll('.sale-row').fo
 document.getElementById('sale-form').addEventListener('submit',e=>{e.preventDefault();const rows=[...document.querySelectorAll('.sale-row')],items=[];for(const r of rows){const p=state.products.find(x=>x.id===Number(r.querySelector('.sale-product').value)),q=Number(r.querySelector('.sale-qty').value);if(!p||!Number.isInteger(q)||q<1)return toast('Confira os itens e quantidades.');const found=items.find(x=>x.productId===p.id);if(found)found.quantity+=q;else items.push({productId:p.id,name:p.name,price:p.price,quantity:q})}if(!items.length)return toast('Adicione pelo menos um item.');for(const i of items){const p=state.products.find(x=>x.id===i.productId);if(p.quantity<i.quantity)return toast('Estoque insuficiente para '+p.name+'.')}items.forEach(i=>state.products.find(p=>p.id===i.productId).quantity-=i.quantity);state.sales.push({id:Date.now(),date:new Date().toISOString(),items,total:items.reduce((s,i)=>s+i.price*i.quantity,0)});save();closeModal('sale-modal');toast('Venda registrada e estoque atualizado!')});
 document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
 
-const SUPABASE_URL = 'COLE_AQUI_A_URL_DO_PROJETO';
-const SUPABASE_ANON_KEY = 'COLE_AQUI_A_CHAVE_ANON_PUBLICA';
-let authClient = null;
-function setAuthMessage(message,isError=false){const box=document.getElementById('auth-message');box.textContent=message;box.classList.toggle('error',isError)}
 function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('nexavarejo-theme',theme);document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.textContent=theme==='dark'?'☀ Tema claro':'☾ Tema escuro')}
 function initTheme(){const saved=localStorage.getItem('nexavarejo-theme');const preferred=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';applyTheme(saved||preferred)}
 document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')));
-function showAuthMode(mode){const register=mode==='register';document.getElementById('login-form').classList.toggle('hidden',register);document.getElementById('register-form').classList.toggle('hidden',!register);document.getElementById('show-login').classList.toggle('primary',!register);document.getElementById('show-register').classList.toggle('primary',register);document.getElementById('auth-title').textContent=register?'Crie sua conta':'Acesse sua conta';document.getElementById('auth-subtitle').textContent=register?'Cadastre-se para acessar o NexaVarejo.':'Entre para gerenciar produtos, estoque e vendas.'}
-document.getElementById('show-login').addEventListener('click',()=>showAuthMode('login'));
-document.getElementById('show-register').addEventListener('click',()=>showAuthMode('register'));
-function enterApp(user){KEY='nexavarejo-v1:'+user.id;state=load();const name=user.user_metadata?.name||user.email?.split('@')[0]||'Usuário';document.getElementById('auth-user-name').textContent=name;document.getElementById('auth-user-email').textContent=user.email||'';document.getElementById('user-avatar').textContent=name.trim().charAt(0).toUpperCase();document.getElementById('auth-screen').classList.add('hidden');document.getElementById('app-shell').classList.remove('hidden');renderAll()}
-function leaveApp(){document.getElementById('app-shell').classList.add('hidden');document.getElementById('auth-screen').classList.remove('hidden')}
-async function initAuth(){initTheme();if(!window.supabase||!SUPABASE_URL.startsWith('https://')||SUPABASE_ANON_KEY.startsWith('COLE_')){setAuthMessage('Configuração pendente: crie um projeto Supabase e informe a Project URL e a chave anon/public no início deste arquivo. O login será ativado após essa etapa.',true);return}authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);authClient.auth.onAuthStateChange((_event,session)=>{if(session?.user)enterApp(session.user);else leaveApp()});const {data,error}=await authClient.auth.getSession();if(error){setAuthMessage('Não foi possível verificar a sessão. Tente novamente.',true);return}if(data.session?.user)enterApp(data.session.user);else leaveApp()}
-document.getElementById('login-form').addEventListener('submit',async e=>{e.preventDefault();if(!authClient)return setAuthMessage('A autenticação ainda não foi configurada. Siga as instruções do README.',true);const email=document.getElementById('login-email').value.trim(),password=document.getElementById('login-password').value;const {error}=await authClient.auth.signInWithPassword({email,password});if(error)setAuthMessage(error.message,true)});
-document.getElementById('register-form').addEventListener('submit',async e=>{e.preventDefault();if(!authClient)return setAuthMessage('A autenticação ainda não foi configurada. Siga as instruções do README.',true);const name=document.getElementById('register-name').value.trim(),email=document.getElementById('register-email').value.trim(),password=document.getElementById('register-password').value;const {data,error}=await authClient.auth.signUp({email,password,options:{data:{name}}});if(error){setAuthMessage(error.message,true);return}if(data.session?.user){setAuthMessage('Conta criada com sucesso!');enterApp(data.session.user)}else setAuthMessage('Cadastro recebido. Confira seu e-mail para confirmar a conta e depois faça login.')});
-document.getElementById('logout-button').addEventListener('click',async()=>{if(authClient){const {error}=await authClient.auth.signOut();if(error)toast('Não foi possível sair da conta.')}});
-initAuth();
+initTheme();
+renderAll();
 </script>
 </body></html>
