@@ -19,7 +19,9 @@ Os dados ficam salvos no armazenamento local do navegador (`localStorage`). Port
 
 - Painel com quantidade de vendas, faturamento, produtos cadastrados e alertas de estoque baixo.
 - Cadastro, edição, pesquisa, filtro e exclusão de produtos.
-- Categorias de produtos, preço e quantidade em estoque.
+- Categorias de produtos, preço, quantidade em estoque e fotos ilustrativas por categoria.
+- Cadastro de funcionários com nome, função, turno, contato opcional, status e observações.
+- Edição, pesquisa, filtro por status e exclusão de funcionários.
 - Registro de venda com seleção de itens e quantidades.
 - Cálculo automático do total da venda.
 - Baixa automática do estoque após a confirmação da venda.
@@ -78,3 +80,8 @@ Projeto desenvolvido como MVP para a disciplina **Projeto de Software** do curso
 ## Observação sobre os dados
 
 O NexaVarejo permanece como MVP front-end. Produtos e vendas são armazenados localmente no navegador por meio de `localStorage`; não há sincronização entre dispositivos ou usuários. Evite utilizar informações comerciais reais ou sensíveis nesta versão.
+
+
+## Cadastro de funcionários e imagens
+
+A área **Funcionários** permite registrar e editar informações básicas da equipe. O contato é opcional; evite armazenar dados pessoais sensíveis. As imagens exibidas nos produtos são ilustrativas, carregadas por categoria a partir do Unsplash, e não representam necessariamente a marca ou embalagem exata do item.
