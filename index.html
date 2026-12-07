@@ -14,6 +14,25 @@
 
 
 @media(max-width:620px){.app{display:block}.sidebar{height:auto;padding:10px;flex-direction:row;align-items:center;justify-content:space-between}.brand div:last-child{display:block}.nav{display:flex}.nav button{padding:9px}.nav button span:last-child{display:none}.nav-label,.side-foot{display:none}.topbar{height:55px;padding:0 16px}.content{padding:22px 15px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.page-head{align-items:center}.page-head h1{font-size:21px}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}}
+
+/* Identidade visual azul: mercado de bairro */
+:root{--bg:#f3f7fc;--panel:#ffffff;--ink:#172b45;--muted:#64758b;--line:#e1eaf4;--brand:#1769c2;--brand2:#e7f1ff;--danger:#c0394b;--warn:#a86612;--shadow:0 10px 30px rgba(28,73,125,.07)}
+.sidebar{background:linear-gradient(180deg,#123d70 0%,#0c2d53 100%);color:#eff6ff}
+.logo{background:#fff;color:#1769c2}.brand small,.side-foot{color:#bdd4ee}.nav-label{color:#9fc2e8}.nav button{color:#d8e8fa}.nav button.active,.nav button:hover{background:#24558b;color:#fff}
+.btn.primary{background:#1769c2;border-color:#1769c2}.btn.primary:hover{background:#0f57a5}
+.stat-icon{background:#e7f1ff;color:#1769c2}.sale-total{color:#1769c2}
+.topbar{box-shadow:0 2px 10px rgba(28,73,125,.035)}
+.product-thumb{width:52px;height:52px;object-fit:contain;padding:2px;border-radius:12px;border:1px solid #e1eaf4;background:#f8fbff}
+.panel,.stat{border-radius:15px}
+.page-head h1{color:#183a60}
+.tag{background:#e7f7ef;color:#23724c}.tag.low{background:#fff4df;color:#9b6413}.tag.out{background:#ffebed;color:#b42335}
+:root[data-theme="dark"]{--bg:#101d2b;--panel:#17283a;--ink:#eaf2fc;--muted:#a6b8cc;--line:#2d435a;--brand:#65aaff;--brand2:#203d5c;--danger:#ff8d99;--warn:#f5c16d;--shadow:0 10px 30px #0003}
+:root[data-theme="dark"] .sidebar{background:linear-gradient(180deg,#102d50 0%,#0b2039 100%)}
+:root[data-theme="dark"] .product-thumb{background:#20364d;border-color:#38516b}
+:root[data-theme="dark"] .tag{background:#183e34;color:#a8e8c8}
+:root[data-theme="dark"] .tag.low{background:#49371e;color:#ffd18a}
+:root[data-theme="dark"] .tag.out{background:#4a2525;color:#ffaaa4}
+@media(max-width:620px){.top-actions{display:flex;align-items:center;gap:8px}.topbar .user{display:none}.nav button{min-width:38px}}
 </style>
 </head>
 <body>
@@ -84,9 +103,50 @@
 <div class="toast" id="toast"></div>
 <script>
 const KEY='nexavarejo-v1';
-const initial=[{id:1,name:'Arroz tipo 1 - 5kg',category:'Mercearia',price:24.9,quantity:18},{id:2,name:'Feijão carioca - 1kg',category:'Mercearia',price:8.5,quantity:4},{id:3,name:'Leite integral - 1L',category:'Bebidas',price:5.49,quantity:26},{id:4,name:'Detergente neutro - 500ml',category:'Limpeza',price:2.79,quantity:3},{id:5,name:'Banana prata - kg',category:'Hortifruti',price:6.99,quantity:0}];
+const initial=[
+{id:1,name:'Arroz tipo 1 - 5kg',category:'Mercearia',price:24.9,quantity:18},
+{id:2,name:'Feijão carioca - 1kg',category:'Mercearia',price:8.5,quantity:22},
+{id:3,name:'Leite integral - 1L',category:'Bebidas',price:5.49,quantity:26},
+{id:4,name:'Detergente neutro - 500ml',category:'Limpeza',price:2.79,quantity:3},
+{id:5,name:'Banana prata - kg',category:'Hortifruti',price:6.99,quantity:14},
+{id:6,name:'Açúcar refinado - 1kg',category:'Mercearia',price:4.79,quantity:16},
+{id:7,name:'Óleo de soja - 900ml',category:'Mercearia',price:6.99,quantity:12},
+{id:8,name:'Macarrão espaguete - 500g',category:'Mercearia',price:4.29,quantity:19},
+{id:9,name:'Café torrado e moído - 500g',category:'Mercearia',price:18.9,quantity:8},
+{id:10,name:'Farinha de trigo - 1kg',category:'Mercearia',price:5.29,quantity:11},
+{id:11,name:'Sal refinado - 1kg',category:'Mercearia',price:2.49,quantity:21},
+{id:12,name:'Biscoito cream cracker - 350g',category:'Mercearia',price:5.49,quantity:13},
+{id:13,name:'Água mineral - 1,5L',category:'Bebidas',price:3.49,quantity:30},
+{id:14,name:'Refrigerante cola - 2L',category:'Bebidas',price:9.99,quantity:17},
+{id:15,name:'Suco de laranja - 1L',category:'Bebidas',price:7.49,quantity:9},
+{id:16,name:'Ovos brancos - dúzia',category:'Hortifruti',price:10.9,quantity:7},
+{id:17,name:'Tomate - kg',category:'Hortifruti',price:7.99,quantity:4},
+{id:18,name:'Batata inglesa - kg',category:'Hortifruti',price:5.99,quantity:18},
+{id:19,name:'Maçã nacional - kg',category:'Hortifruti',price:8.99,quantity:10},
+{id:20,name:'Detergente em pó - 800g',category:'Limpeza',price:12.9,quantity:6},
+{id:21,name:'Água sanitária - 1L',category:'Limpeza',price:4.49,quantity:2},
+{id:22,name:'Esponja multiuso - unidade',category:'Limpeza',price:2.99,quantity:15},
+{id:23,name:'Papel higiênico - 4 rolos',category:'Higiene',price:8.99,quantity:12},
+{id:24,name:'Creme dental - 90g',category:'Higiene',price:4.99,quantity:5},
+{id:25,name:'Sabonete - 85g',category:'Higiene',price:2.49,quantity:20},
+{id:26,name:'Queijo muçarela - 200g',category:'Outros',price:9.9,quantity:7}
+];
+function demoSales(products){
+ const lines=[[{id:1,q:1},{id:3,q:2},{id:25,q:2}],[{id:14,q:1},{id:8,q:2},{id:2,q:1}],[{id:5,q:2},{id:16,q:1},{id:13,q:2}],[{id:9,q:1},{id:6,q:2},{id:7,q:1}],[{id:23,q:1},{id:24,q:1},{id:4,q:2}],[{id:1,q:1},{id:14,q:1},{id:15,q:1}],[{id:18,q:2},{id:17,q:1},{id:3,q:2}]];
+ return lines.map((line,index)=>{const items=line.map(x=>{const p=products.find(y=>y.id===x.id);return {productId:p.id,name:p.name,price:p.price,quantity:x.q}});return {id:Date.now()-(index+1)*1000,date:new Date(Date.now()-(index+1)*86400000).toISOString(),items,total:items.reduce((sum,i)=>sum+i.price*i.quantity,0)}})
+}
 let state=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.products)&&Array.isArray(x.sales))return {...x,employees:Array.isArray(x.employees)?x.employees:[]}}catch(e){}return {products:initial,sales:[]}}
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(x&&Array.isArray(x.products)&&Array.isArray(x.sales)){
+   const products=[...x.products];
+   initial.forEach(p=>{if(!products.some(old=>old.name.toLowerCase()===p.name.toLowerCase()))products.push({...p})});
+   return {...x,products,sales:x.sales.length?x.sales:demoSales(products),employees:Array.isArray(x.employees)?x.employees:[]}
+  }
+ }catch(e){}
+ return {products:initial.map(p=>({...p})),sales:demoSales(initial),employees:[]}
+}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
 function money(v){return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -96,13 +156,20 @@ function navigate(page){document.querySelectorAll('.page').forEach(x=>x.classLis
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 function renderDashboard(){const rev=state.sales.reduce((s,x)=>s+x.total,0);document.getElementById('stat-sales').textContent=state.sales.length;document.getElementById('stat-revenue').textContent=money(rev);document.getElementById('stat-products').textContent=state.products.length;document.getElementById('stat-low').textContent=state.products.filter(p=>p.quantity<=5).length;const recent=[...state.sales].reverse().slice(0,5);document.getElementById('recent-sales').innerHTML=recent.length?recent.map(s=>'<tr><td>'+new Date(s.date).toLocaleString('pt-BR')+'</td><td>'+s.items.reduce((n,i)=>n+i.quantity,0)+'</td><td><strong>'+money(s.total)+'</strong></td></tr>').join(''):'<tr><td colspan="3" class="empty">Nenhuma venda registrada.</td></tr>';const low=state.products.filter(p=>p.quantity<=5);document.getElementById('low-list').innerHTML=low.length?low.map(p=>'<div class="low-item"><div><strong>'+safe(p.name)+'</strong><small>'+safe(p.category)+'</small></div><span class="tag '+status(p.quantity)[1]+'">'+p.quantity+' un.</span></div>').join(''):'<div class="empty">Nenhum produto com estoque baixo.</div>'}
 
-function productImage(category){const images={Mercearia:'https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=120&h=120&q=75',Bebidas:'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=120&h=120&q=75',Hortifruti:'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=120&h=120&q=75',Limpeza:'https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=120&h=120&q=75',Higiene:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=120&h=120&q=75',Outros:'https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=120&h=120&q=75'};return images[category]||images.Outros}
+function productImage(name,category){
+ const n=name.toLowerCase();
+ const icons=[[/leite|iogurte/,'🥛'],[/arroz|açúcar|sal|farinha/,'🌾'],[/feijão/,'🫘'],[/óleo/,'🫒'],[/macarrão/,'🍝'],[/café/,'☕'],[/biscoito/,'🍪'],[/água/,'💧'],[/refrigerante/,'🥤'],[/suco/,'🧃'],[/banana/,'🍌'],[/ovos/,'🥚'],[/tomate/,'🍅'],[/batata/,'🥔'],[/maçã/,'🍎'],[/detergente|água sanitária|esponja/,'🧽'],[/papel higiênico/,'🧻'],[/creme dental/,'🪥'],[/sabonete/,'🧼'],[/queijo/,'🧀']];
+ const icon=(icons.find(([re])=>re.test(n))||[])[1]||({Mercearia:'🛒',Bebidas:'🥛',Hortifruti:'🥬',Limpeza:'🧽',Higiene:'🧼',Outros:'📦'}[category]||'📦');
+ const bg={Mercearia:'#e8f1ff',Bebidas:'#e5f4ff',Hortifruti:'#e8f7ed',Limpeza:'#eef0ff',Higiene:'#f1ebff',Outros:'#edf2f7'}[category]||'#edf2f7';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="18" fill="'+bg+'"/><text x="48" y="62" text-anchor="middle" font-size="48">'+icon+'</text></svg>';
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)
+}
 function renderEmployees(){const q=(document.getElementById('employee-search')?.value||'').toLowerCase(),f=document.getElementById('employee-filter')?.value||'',a=(state.employees||[]).filter(e=>(e.name.toLowerCase().includes(q)||e.role.toLowerCase().includes(q))&&(!f||e.status===f));document.getElementById('employee-rows').innerHTML=a.length?a.map(e=>'<tr><td><strong>'+safe(e.name)+'</strong>'+(e.notes?'<br><small class="muted">'+safe(e.notes)+'</small>':'')+'</td><td>'+safe(e.role)+'</td><td>'+safe(e.contact||'—')+'</td><td>'+safe(e.shift||'—')+'</td><td><span class="tag '+(e.status==='Ativo'?'':'low')+'">'+safe(e.status)+'</span></td><td><div class="actions"><button class="btn mini" onclick="editEmployee('+e.id+')">Editar</button><button class="btn mini danger" onclick="deleteEmployee('+e.id+')">Excluir</button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">Nenhum funcionário cadastrado.</td></tr>'}
 function openEmployee(){document.getElementById('employee-form').reset();document.getElementById('employee-id').value='';document.getElementById('employee-modal-title').textContent='Novo funcionário';openModal('employee-modal')}
 function editEmployee(id){const e=(state.employees||[]).find(x=>x.id===id);if(!e)return;document.getElementById('employee-id').value=e.id;document.getElementById('e-name').value=e.name;document.getElementById('e-role').value=e.role;document.getElementById('e-shift').value=e.shift||'Manhã';document.getElementById('e-contact').value=e.contact||'';document.getElementById('e-status').value=e.status||'Ativo';document.getElementById('e-notes').value=e.notes||'';document.getElementById('employee-modal-title').textContent='Editar funcionário';openModal('employee-modal')}
 document.getElementById('employee-form').addEventListener('submit',e=>{e.preventDefault();const id=Number(document.getElementById('employee-id').value),employee={id:id||Date.now(),name:document.getElementById('e-name').value.trim(),role:document.getElementById('e-role').value.trim(),shift:document.getElementById('e-shift').value,contact:document.getElementById('e-contact').value.trim(),status:document.getElementById('e-status').value,notes:document.getElementById('e-notes').value.trim()};if(!employee.name||!employee.role)return toast('Informe o nome e a função.');if(!Array.isArray(state.employees))state.employees=[];if(id)state.employees=state.employees.map(x=>x.id===id?employee:x);else state.employees.push(employee);save();closeModal('employee-modal');toast(id?'Funcionário atualizado!':'Funcionário cadastrado!')});
 function deleteEmployee(id){if(!confirm('Deseja realmente excluir este funcionário?'))return;state.employees=(state.employees||[]).filter(e=>e.id!==id);save();toast('Funcionário excluído.')}
-function renderProducts(){const q=(document.getElementById('product-search')?.value||'').toLowerCase(),cat=document.getElementById('category-filter')?.value||'';const a=state.products.filter(p=>(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))&&(!cat||p.category===cat));document.getElementById('product-rows').innerHTML=a.length?a.map(p=>'<tr><td><div class="product-cell"><img class="product-thumb" src="'+productImage(p.category)+'" alt="Imagem ilustrativa de '+safe(p.name)+'" loading="lazy"><strong>'+safe(p.name)+'</strong></div></td><td>'+safe(p.category)+'</td><td>'+money(p.price)+'</td><td>'+p.quantity+' un.</td><td><span class="tag '+status(p.quantity)[1]+'">'+status(p.quantity)[0]+'</span></td><td><div class="actions"><button class="btn mini" onclick="editProduct('+p.id+')">Editar</button><button class="btn mini danger" onclick="deleteProduct('+p.id+')">Excluir</button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">Nenhum produto encontrado.</td></tr>'}
+function renderProducts(){const q=(document.getElementById('product-search')?.value||'').toLowerCase(),cat=document.getElementById('category-filter')?.value||'';const a=state.products.filter(p=>(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))&&(!cat||p.category===cat));document.getElementById('product-rows').innerHTML=a.length?a.map(p=>'<tr><td><div class="product-cell"><img class="product-thumb" src="'+productImage(p.name,p.category)+'" alt="Imagem ilustrativa de '+safe(p.name)+'" loading="lazy"><strong>'+safe(p.name)+'</strong></div></td><td>'+safe(p.category)+'</td><td>'+money(p.price)+'</td><td>'+p.quantity+' un.</td><td><span class="tag '+status(p.quantity)[1]+'">'+status(p.quantity)[0]+'</span></td><td><div class="actions"><button class="btn mini" onclick="editProduct('+p.id+')">Editar</button><button class="btn mini danger" onclick="deleteProduct('+p.id+')">Excluir</button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">Nenhum produto encontrado.</td></tr>'}
 function renderSales(){const q=(document.getElementById('sales-search')?.value||'').toLowerCase(),a=[...state.sales].reverse().filter(s=>s.items.some(i=>i.name.toLowerCase().includes(q))||new Date(s.date).toLocaleString('pt-BR').includes(q));document.getElementById('sales-rows').innerHTML=a.length?a.map(s=>'<tr><td>'+new Date(s.date).toLocaleString('pt-BR')+'</td><td>'+s.items.map(i=>safe(i.name)+' × '+i.quantity).join(', ')+'</td><td><strong>'+money(s.total)+'</strong></td></tr>').join(''):'<tr><td colspan="3" class="empty">Nenhuma venda encontrada.</td></tr>'}
 function renderStock(){const q=(document.getElementById('stock-search')?.value||'').toLowerCase(),f=document.getElementById('stock-filter')?.value||'',a=state.products.filter(p=>p.name.toLowerCase().includes(q)&&(!f||status(p.quantity)[1]===f));document.getElementById('stock-rows').innerHTML=a.length?a.map(p=>'<tr><td><strong>'+safe(p.name)+'</strong></td><td>'+safe(p.category)+'</td><td>'+p.quantity+' un.</td><td><span class="tag '+status(p.quantity)[1]+'">'+status(p.quantity)[0]+'</span></td></tr>').join(''):'<tr><td colspan="4" class="empty">Nenhum produto encontrado.</td></tr>'}
 function renderAll(){renderDashboard();renderProducts();renderSales();renderStock();renderEmployees()}
