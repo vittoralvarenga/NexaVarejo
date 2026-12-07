@@ -69,19 +69,12 @@ Esta versão é um protótipo funcional de front-end. Não possui servidor, banc
 Projeto desenvolvido como MVP para a disciplina **Projeto de Software** do curso de Análise e Desenvolvimento de Sistemas (ADS).
 
 
-## Melhorias de interface e autenticação (em configuração)
+## Melhorias de interface
 
-Esta atualização adiciona alternância entre tema claro/escuro e telas de entrada e criação de conta. A autenticação utiliza Supabase Auth; por segurança, o formulário permanece bloqueado até que as credenciais públicas do projeto sejam configuradas. O GitHub Pages hospeda arquivos estáticos e não deve armazenar senhas nem chaves privadas.
+- Alternância entre tema claro e escuro, com preferência salva no navegador.
+- Layout responsivo para computador e celular.
+- Painel principal acessível diretamente, sem necessidade de login ou cadastro.
 
-### Ativar login e cadastro
+## Observação sobre os dados
 
-1. Crie um projeto em https://supabase.com/ e abra Project Settings → API.
-2. Copie a Project URL e a chave pública anon/public (nunca use a chave service_role no navegador).
-3. No arquivo index.html, substitua os valores de SUPABASE_URL e SUPABASE_ANON_KEY pelos dados do seu projeto.
-4. No painel Supabase, abra Authentication → URL Configuration e adicione https://vittoralvarenga.github.io/NexaVarejo/ à lista de Redirect URLs. Defina essa URL como Site URL.
-5. Em Authentication → Providers → Email, mantenha o provedor de e-mail habilitado. Para cadastro com confirmação, configure o envio de e-mails e confirme o endereço antes do primeiro login.
-6. Publique as alterações no GitHub Pages e teste cadastro, confirmação de e-mail, login e saída.
-
-O tema escolhido fica salvo no navegador. Os registros do MVP continuam em localStorage, separados por identificador de usuário neste navegador. Isso não é sincronização entre dispositivos nem substitui regras de segurança de um banco de dados. Para uso real de mercado, o próximo passo é migrar produtos e vendas para tabelas Supabase com Row Level Security (RLS), políticas por usuário/mercado e validação das operações no servidor.
-
-Importante: enquanto as duas constantes do Supabase estiverem com o texto COLE_AQUI, a autenticação não estará ativa. Não use o sistema para dados reais até concluir a configuração e os testes.
+O NexaVarejo permanece como MVP front-end. Produtos e vendas são armazenados localmente no navegador por meio de `localStorage`; não há sincronização entre dispositivos ou usuários. Evite utilizar informações comerciais reais ou sensíveis nesta versão.
