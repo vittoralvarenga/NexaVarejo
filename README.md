@@ -67,3 +67,14 @@ Esta versão é um protótipo funcional de front-end. Não possui servidor, banc
 ## Contexto acadêmico
 
 Projeto desenvolvido como MVP para a disciplina **Projeto de Software** do curso de Análise e Desenvolvimento de Sistemas (ADS).
+
+
+## Melhorias de interface
+
+- Alternância entre tema claro e escuro, com preferência salva no navegador.
+- Layout responsivo para computador e celular.
+- Painel principal acessível diretamente, sem necessidade de login ou cadastro.
+
+## Observação sobre os dados
+
+O NexaVarejo permanece como MVP front-end. Produtos e vendas são armazenados localmente no navegador por meio de `localStorage`; não há sincronização entre dispositivos ou usuários. Evite utilizar informações comerciais reais ou sensíveis nesta versão.
