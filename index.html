@@ -133,7 +133,7 @@ const initial=[
 ];
 function demoSales(products){
  const lines=[[{id:1,q:1},{id:3,q:2},{id:25,q:2}],[{id:14,q:1},{id:8,q:2},{id:2,q:1}],[{id:5,q:2},{id:16,q:1},{id:13,q:2}],[{id:9,q:1},{id:6,q:2},{id:7,q:1}],[{id:23,q:1},{id:24,q:1},{id:4,q:2}],[{id:1,q:1},{id:14,q:1},{id:15,q:1}],[{id:18,q:2},{id:17,q:1},{id:3,q:2}]];
- return lines.map((line,index)=>{const items=line.map(x=>{const p=products.find(y=>y.id===x.id);return {productId:p.id,name:p.name,price:p.price,quantity:x.q}});return {id:Date.now()-(index+1)*1000,date:new Date(Date.now()-(index+1)*86400000).toISOString(),items,total:items.reduce((sum,i)=>sum+i.price*i.quantity,0)}})
+ return lines.map((line,index)=>{const items=line.map(x=>{const p=products.find(y=>y.id===x.id);return {productId:p.id,name:p.name,price:p.price,quantity:x.q}});return {id:Date.now()-(index+1)*1000,date:new Date(Date.now()-(index+1)*86400000).toISOString(),items,total:items.reduce((sum,i)=>sum+i.price*i.quantity,0)}}).reverse()
 }
 let state=load();
 function load(){
